@@ -249,6 +249,24 @@ export const ErrorMessages = {
   },
 
   /**
+   * Attempting to manually link a Roblox account to a bot user.
+   */
+  AdminLinkRobloxTargetIsBot: {
+    Title: "Invalid Target User",
+    Description: "You cannot link a Roblox account to a bot user.",
+  },
+
+  /**
+   * Attempting to manually link a Roblox account to a user who is not a member of the server.
+   * @template {string} TargetUserId - The Discord ID of the target user.
+   */
+  AdminLinkRobloxTargetNotInGuild: {
+    Title: "Member Not Found",
+    Description:
+      "The target user, <@%s>, is not a member of this server. You may only link accounts for members currently in this server.",
+  },
+
+  /**
    * Roblox account not linked (general usage)
    */
   RobloxUserNotLinked: {
@@ -1440,11 +1458,39 @@ export const InfoMessages = {
 
   /**
    * @template {string} RobloxUsername
-   * @template {number} DiscordId
+   * @template {string} DiscordId
    */
   AdminRobloxAccountConnected: {
     Title: "Successfully Linked",
-    Description: "Roblox account %s has been successfully linked to <@%i>.",
+    Description: "Roblox account %s has been successfully linked to <@%s>.",
+  },
+
+  /**
+   * @template {string} DiscordId
+   * @template {string} RobloxUsername
+   */
+  AdminRobloxAccountAlreadyLinkedSame: {
+    Title: "Already Linked",
+    Description: "<@%s> is already linked to Roblox account %s. No changes were made.",
+  },
+
+  /**
+   * @template {string} DiscordId
+   * @template {string} CurrentRobloxUsername
+   * @template {string} NewRobloxUsername
+   */
+  AdminRobloxAccountOverwritePrompt: {
+    Title: "Confirm Account Overwrite",
+    Description:
+      "<@%s> is already linked to Roblox account %s. Are you sure you want to overwrite their linked account with %s?\n" +
+      "- To proceed and overwrite the existing link, press the `Confirm and Overwrite` button\n" +
+      "- To keep the current link and cancel, press the `Cancel` button",
+  },
+
+  AdminRobloxAccountLinkCancelled: {
+    Title: "Process Cancellation",
+    Description:
+      "The manual Roblox account linkage process has been cancelled at your request. No changes were made.",
   },
 
   /**
